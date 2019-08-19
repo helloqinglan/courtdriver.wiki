@@ -6,10 +6,15 @@
 
 然后在Selenium就可以使用不带认证的代理
 
-注：
-代理配置中限制了对API接口不做缓存，直接转发；对js/css文件有缓存时间；对baidu和webdissector这两个网站访问统计则拒绝
+#### 注：
+代理配置中限制了对API接口的访问走代理，且不做缓存；对js/css文件的访问不走代理，直接访问，且有缓存；对baidu和webdissector这两个网站访问统计则拒绝
 
-squid配置：
+缓存不落地，只保留在内存 (原因见下面的已知问题)
+
+#### 已知问题
+某些js缓存会出问题，导致网页加载失败，此时重启squid，将缓存清掉后即可
+
+#### squid配置：
 ```
 acl all src 0.0.0.0/0.0.0.0
 acl wenshuajax url_regex ^http:\/\/proxy.abuyun.com\/switch-ip$|^http:\/\/wenshu.court.gov.cn\/List\/ListContent$|^http:\/\/wenshu.court.gov.cn\/List\/TreeContent$|^http:\/\/wenshu.court.gov.cn\/CreateContentJS\/CreateContentJS.aspx\?DocID=.+
